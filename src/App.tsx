@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Cpu,
   Database,
+  ExternalLink,
   FileText,
   Github,
   GraduationCap,
@@ -29,8 +31,8 @@ import {
 } from './data/resumeData';
 import { HeroAtmosphere } from './components/HeroAtmosphere';
 import { TiltGlassCard } from './components/TiltGlassCard';
+import { TapForgeApp } from './components/TapForgeApp';
 import { ResumeModal } from './components/ResumeModal';
-import { TypingTestModal } from './components/TypingTestModal';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { ContactModal } from './components/ContactModal';
 
@@ -55,14 +57,39 @@ function renderSkillIcon(icon: SkillGroup['icon']) {
 }
 
 export default function App() {
+  const [route, setRoute] = useState<'portfolio' | 'typing-test'>(() =>
+    window.location.hash === '#/typing-test' ? 'typing-test' : 'portfolio'
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [typingOpen, setTypingOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [selectedWork, setSelectedWork] = useState<WorkItem | null>(null);
 
   useEffect(() => {
+    const syncRoute = () => {
+      setRoute(window.location.hash === '#/typing-test' ? 'typing-test' : 'portfolio');
+    };
+    window.addEventListener('hashchange', syncRoute);
+    return () => window.removeEventListener('hashchange', syncRoute);
+  }, []);
+
+  const openTypingPage = () => {
+    window.location.hash = '#/typing-test';
+    setRoute('typing-test');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const backToPortfolio = () => {
+    window.location.hash = '#projects';
+    setRoute('portfolio');
+    requestAnimationFrame(() => {
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'auto' });
+    });
+  };
+
+  useEffect(() => {
+    if (route !== 'portfolio') return;
     const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(
       Boolean
     ) as HTMLElement[];
@@ -81,9 +108,65 @@ export default function App() {
 
     sections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
-  }, []);
+  }, [route]);
 
   const project = FEATURED_WORK[0];
+
+  if (route === 'typing-test') {
+    return (
+      <div className="min-h-screen bg-[#051424] text-[#d4e4fa]">
+        <header className="sticky top-0 z-40 border-b border-white/10 bg-[#051424]/85 backdrop-blur-md">
+          <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-6">
+            <button
+              type="button"
+              onClick={backToPortfolio}
+              className="inline-flex h-9 items-center gap-2 whitespace-nowrap shrink-0 rounded-lg px-2 font-mono text-xs text-[#d4e4fa] transition-colors hover:bg-white/5 hover:text-[#00dce5]"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              Back to Portfolio
+            </button>
+
+            <span className="truncate font-display text-sm font-semibold text-[#d4e4fa] sm:text-base">
+              TapForge — Typing Speed Test
+            </span>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <a
+                href={PROFILE.typingLiveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg bg-[#ebb2ff] px-3 font-mono text-xs font-semibold text-[#320047] transition-opacity hover:opacity-90"
+              >
+                <span className="hidden sm:inline">Live App</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={PROFILE.typingRepoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-white/15 px-3 font-mono text-xs text-[#d4e4fa] transition-colors hover:border-[#00dce5]/60 hover:text-[#00dce5]"
+              >
+                <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">GitHub Repo</span>
+                <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </header>
+
+        <main className="mx-auto w-full max-w-[1040px] px-4 py-8 sm:px-6 sm:py-12">
+          <TapForgeApp autoFocus />
+
+          {project && (
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono text-xs text-[#c7c6cc]">
+              <span>{project.stack.join(' · ')}</span>
+              <span>Built by {PROFILE.name}</span>
+            </div>
+          )}
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#051424] text-[#d4e4fa]">
@@ -372,55 +455,59 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Right Column: Project */}
+              {/* Right Column: Project (TapForge live UI from GitHub) */}
               <div id="projects" className="scroll-mt-24 lg:col-span-7">
-                <div className="mb-10">
-                  <h2 className="font-display text-3xl font-semibold tracking-tight text-[#d4e4fa]">
-                    Projects
-                  </h2>
-                  <div className="mt-3 h-0.5 w-16 bg-[#ebb2ff]" aria-hidden="true" />
+                <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <h2 className="font-display text-3xl font-semibold tracking-tight text-[#d4e4fa]">
+                      Projects
+                    </h2>
+                    <div className="mt-3 h-0.5 w-16 bg-[#ebb2ff]" aria-hidden="true" />
+                  </div>
+                  {project?.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-white/15 px-3.5 font-mono text-xs text-[#d4e4fa] transition-colors hover:border-[#00dce5]/60 hover:text-[#00dce5]"
+                    >
+                      <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                      typing-test
+                      <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
 
                 {project && (
-                  <TiltGlassCard className="overflow-hidden rounded-2xl">
-                    <div className="space-y-7 p-7 sm:p-9">
-                      <div className="space-y-3">
-                        <p className="font-mono text-xs text-[#ebb2ff]">{project.subtitle}</p>
-                        <h3 className="font-display text-2xl font-semibold tracking-tight text-[#d4e4fa] sm:text-3xl">
-                          {project.title}
-                        </h3>
-                        <p className="text-sm leading-relaxed text-[#c7c6cc] sm:text-base">
-                          {project.summary}
-                        </p>
+                  <TiltGlassCard
+                    role="button"
+                    tabIndex={0}
+                    onClick={openTypingPage}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openTypingPage();
+                      }
+                    }}
+                    className="group cursor-pointer overflow-hidden rounded-2xl"
+                  >
+                    <div className="space-y-6 p-7 sm:p-9">
+                      <div className="flex flex-wrap items-start justify-between gap-4">
+                        <div className="space-y-2">
+                          <p className="font-mono text-xs text-[#ebb2ff]">{project.subtitle}</p>
+                          <h3 className="font-display text-2xl font-semibold tracking-tight text-[#d4e4fa] transition-colors group-hover:text-[#ebb2ff] sm:text-3xl">
+                            {project.title}
+                          </h3>
+                        </div>
+                        <ArrowRight
+                          className="mt-1 h-5 w-5 shrink-0 text-[#c7c6cc] transition-transform group-hover:translate-x-1 group-hover:text-[#ebb2ff]"
+                          aria-hidden="true"
+                        />
                       </div>
 
-                      {/* Interactive-Style Live Preview */}
-                      <button
-                        type="button"
-                        onClick={() => setTypingOpen(true)}
-                        aria-label="Open live Typing Speed Test demo"
-                        className="group block w-full rounded-xl border border-white/10 bg-[#051424] p-5 text-left transition-colors hover:border-[#ebb2ff]/60 sm:p-6"
-                      >
-                        <div className="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-xs">
-                          <span className="text-[#00dce5] tabular-nums">68 WPM</span>
-                          <span className="text-[#ebb2ff] tabular-nums">97% accuracy</span>
-                          <span className="text-[#c7c6cc] tabular-nums">42s left</span>
-                        </div>
-                        <p className="my-5 font-mono text-sm leading-relaxed sm:text-base">
-                          <span className="text-[#00dce5]">Angular Signals keep dashboards </span>
-                          <span className="rounded-sm bg-[#ff5c7c]/20 text-[#ff8fa3] underline decoration-[#ff5c7c]">
-                            rse
-                          </span>
-                          <span className="rounded-sm bg-[#ebb2ff]/25 text-[#f8d8ff]">p</span>
-                          <span className="text-[#77879c]">
-                            onsive even under frequent live state updates.
-                          </span>
-                        </p>
-                        <div className="flex items-center justify-between text-xs text-[#c7c6cc] group-hover:text-[#ebb2ff]">
-                          <span>Click anywhere here to launch the interactive test</span>
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                        </div>
-                      </button>
+                      <p className="text-sm leading-relaxed text-[#c7c6cc] sm:text-base">
+                        {project.summary}
+                      </p>
 
                       <ul className="space-y-2.5 text-sm leading-relaxed text-[#c7c6cc]">
                         {project.bullets.map((bullet, idx) => (
@@ -442,18 +529,36 @@ export default function App() {
                         <div className="flex flex-wrap items-center gap-3">
                           <button
                             type="button"
-                            onClick={() => setTypingOpen(true)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              openTypingPage();
+                            }}
                             className="inline-flex h-10 items-center gap-2 whitespace-nowrap shrink-0 rounded-lg bg-[#ebb2ff] px-5 text-xs font-semibold text-[#320047] transition-opacity hover:opacity-90"
                           >
                             <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                            Try Live Demo
+                            Open Typing Test
                           </button>
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[#00dce5]/40 px-4 text-xs font-medium text-[#00dce5] transition-colors hover:border-[#00dce5] hover:bg-[#00dce5]/10"
+                            >
+                              Live Site
+                              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                            </a>
+                          )}
                           <button
                             type="button"
-                            onClick={() => setSelectedWork(project)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedWork(project);
+                            }}
                             className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-white/15 px-4 text-xs font-medium text-[#d4e4fa] transition-colors hover:border-[#00dce5]/60 hover:text-[#00dce5]"
                           >
-                            View Details
+                            Details
                             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
                         </div>
@@ -613,13 +718,12 @@ export default function App() {
 
       {/* Interactive Modals */}
       <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
-      <TypingTestModal isOpen={typingOpen} onClose={() => setTypingOpen(false)} />
       <ProjectDetailModal
         item={selectedWork}
         allItems={FEATURED_WORK}
         onClose={() => setSelectedWork(null)}
         onSelect={(item) => setSelectedWork(item)}
-        onLaunchDemo={() => setTypingOpen(true)}
+        onLaunchDemo={openTypingPage}
       />
       <ContactModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
     </div>

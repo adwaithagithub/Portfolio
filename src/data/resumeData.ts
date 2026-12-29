@@ -13,8 +13,10 @@ export const PROFILE = {
   emailHref: 'mailto:adwaithajayachandran@gmail.com',
   linkedinLabel: 'linkedin.com/in/adwaitha-j-chandran',
   linkedinUrl: 'https://linkedin.com/in/adwaitha-j-chandran',
-  githubLabel: 'github.com/adwaithajchandran',
-  githubUrl: 'https://github.com/adwaithajchandran',
+  githubLabel: 'github.com/adwaithagithub',
+  githubUrl: 'https://github.com/adwaithagithub',
+  typingRepoUrl: 'https://github.com/adwaithagithub/typing-test',
+  typingLiveUrl: 'https://fast-type-test.ai.studio/',
   summary:
     'Front-End Developer with over 1.5 years of professional experience building responsive, high-performance web applications using Angular and TypeScript. Skilled in Standalone Components, Signals, modern Control Flow and the Resource API to write clean, scalable code. Experienced in translating Figma designs into accurate user interfaces, integrating RESTful APIs and optimizing application performance.',
 };
@@ -164,6 +166,8 @@ export interface WorkItem {
   image?: string;
   imageAlt?: string;
   hasLiveDemo?: boolean;
+  repoUrl?: string;
+  liveUrl?: string;
   bullets: string[];
   impact: string;
   context: string;
@@ -172,18 +176,20 @@ export interface WorkItem {
 export const FEATURED_WORK: WorkItem[] = [
   {
     id: 'typing-speed-test',
-    title: 'Typing Speed Test',
-    subtitle: 'Personal Project · Angular 22',
+    title: 'TapForge — Typing Speed Test',
+    subtitle: 'Personal Project · Angular 22 · GitHub',
     category: 'project',
     categoryLabel: 'Project',
     summary:
-      'Interactive web application measuring typing speed in words per minute (WPM) and accuracy with a live countdown timer, character-by-character feedback, and instant restart.',
+      'Interactive Angular 22 typing arena featuring Sprint, Words (punctuation & numbers), Quotes, Code, Custom Passages, Weak-Key Drills, Live WPM Pace Chart, Focus & Sound controls, Zen Mode, and local Run History.',
     stack: ['Angular 22', 'TypeScript', 'HTML', 'CSS'],
     accent: 'secondary',
     hasLiveDemo: true,
-    impact: 'Live WPM & accuracy tracking',
+    repoUrl: 'https://github.com/adwaithagithub/typing-test',
+    liveUrl: 'https://fast-type-test.ai.studio/',
+    impact: 'Live WPM, pace curve & weak-key drills',
     context:
-      'Designed as a focused, responsive component-based application showcasing clean Angular 22 state reactivity and immediate visual feedback on every keystroke.',
+      'Built as a responsive, component-based Angular 22 application with Signals-driven state tracking, dynamic WPM arc gauge, configurable target WPM and caret styles, Web Audio keystroke feedback, Zen Mode, and local run history with WPM-over-time sparkline.',
     bullets: [
       'Built a web app that measures typing speed in words per minute (WPM) and accuracy.',
       'Implemented a countdown timer with live updates as the user types.',

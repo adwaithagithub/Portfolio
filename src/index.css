@@ -59,11 +59,73 @@
   background: linear-gradient(to bottom, #00dce5 0%, rgba(0, 220, 229, 0.3) 65%, transparent 100%);
 }
 
+@keyframes tfCaretBlink {
+  0%, 48% { opacity: 1; }
+  50%, 100% { opacity: 0.2; }
+}
+.tf-caret-idle {
+  animation: tfCaretBlink 1.05s ease-in-out infinite;
+}
+
+@keyframes tfCharPop {
+  0% { transform: scale(1.22) translateY(-2px); }
+  100% { transform: scale(1) translateY(0); }
+}
+.tf-char-pop {
+  display: inline-block;
+  animation: tfCharPop 120ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@keyframes tfCharShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+.tf-char-shake {
+  display: inline-block;
+  animation: tfCharShake 180ms ease-in-out forwards;
+}
+
+@keyframes tfStreakPop {
+  0% { transform: scale(0.88); }
+  55% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.tf-streak-pop {
+  animation: tfStreakPop 220ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes tfFloatToast {
+  0% { opacity: 0; transform: translateY(8px) scale(0.92); }
+  20% { opacity: 1; transform: translateY(0) scale(1); }
+  80% { opacity: 1; transform: translateY(-10px) scale(1); }
+  100% { opacity: 0; transform: translateY(-18px) scale(0.96); }
+}
+.tf-float-toast {
+  animation: tfFloatToast 950ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@keyframes tfSurfaceEnter {
+  0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.tf-surface-enter {
+  animation: tfSurfaceEnter 240ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .glass-card {
     transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .tf-caret-idle,
+  .tf-char-pop,
+  .tf-char-shake,
+  .tf-streak-pop,
+  .tf-float-toast,
+  .tf-surface-enter {
+    animation: none !important;
   }
 }

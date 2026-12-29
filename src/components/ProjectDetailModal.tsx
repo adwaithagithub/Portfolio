@@ -133,19 +133,41 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             </ul>
           </div>
 
-          {item.hasLiveDemo && (
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  onLaunchDemo();
-                }}
-                className="inline-flex h-11 items-center gap-2 whitespace-nowrap shrink-0 rounded-lg bg-[#ebb2ff] px-6 text-sm font-semibold text-[#320047] transition-opacity hover:opacity-90"
-              >
-                <Play className="h-4 w-4" />
-                Launch Interactive Typing Test
-              </button>
+          {(item.hasLiveDemo || item.liveUrl || item.repoUrl) && (
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              {item.hasLiveDemo && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onLaunchDemo();
+                  }}
+                  className="inline-flex h-11 items-center gap-2 whitespace-nowrap shrink-0 rounded-lg bg-[#ebb2ff] px-6 text-sm font-semibold text-[#320047] transition-opacity hover:opacity-90"
+                >
+                  <Play className="h-4 w-4" />
+                  Open Typing Test Page
+                </button>
+              )}
+              {item.liveUrl && (
+                <a
+                  href={item.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-11 items-center gap-2 whitespace-nowrap shrink-0 rounded-lg border border-[#00dce5]/40 px-5 text-sm font-medium text-[#00dce5] transition-colors hover:border-[#00dce5] hover:bg-[#00dce5]/10"
+                >
+                  Open Live Site
+                </a>
+              )}
+              {item.repoUrl && (
+                <a
+                  href={item.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-11 items-center gap-2 whitespace-nowrap shrink-0 rounded-lg border border-white/15 px-5 text-sm font-medium text-[#d4e4fa] transition-colors hover:border-[#00dce5]/60 hover:text-[#00dce5]"
+                >
+                  View Repo on GitHub
+                </a>
+              )}
             </div>
           )}
         </div>
