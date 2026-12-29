@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Adwaitha J Chandran | Angular Developer Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#434654",
+                    "on-primary": "#2c303d",
+                    "on-tertiary-fixed-variant": "#004f53",
+                    "surface-dim": "#051424",
+                    "secondary-fixed": "#f8d8ff",
+                    "surface-container": "#122131",
+                    "on-tertiary": "#003739",
+                    "on-background": "#d4e4fa",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#00dce5",
+                    "on-tertiary-container": "#00898f",
+                    "on-secondary": "#520072",
+                    "on-primary-container": "#777b8a",
+                    "surface-variant": "#273647",
+                    "surface-container-low": "#0d1c2d",
+                    "on-surface": "#d4e4fa",
+                    "primary-fixed-dim": "#c3c6d7",
+                    "on-secondary-fixed": "#320047",
+                    "primary-fixed": "#dfe2f3",
+                    "surface-container-lowest": "#010f1f",
+                    "surface-container-highest": "#273647",
+                    "primary": "#c3c6d7",
+                    "on-secondary-container": "#fff6fc",
+                    "inverse-surface": "#d4e4fa",
+                    "secondary-fixed-dim": "#ebb2ff",
+                    "tertiary-fixed": "#63f7ff",
+                    "tertiary-container": "#001112",
+                    "error": "#ffb4ab",
+                    "outline-variant": "#46464c",
+                    "outline": "#909096",
+                    "surface-container-high": "#1c2b3c",
+                    "surface-bright": "#2c3a4c",
+                    "background": "#051424",
+                    "on-secondary-fixed-variant": "#74009f",
+                    "on-primary-fixed": "#171b28",
+                    "tertiary": "#00dce5",
+                    "error-container": "#93000a",
+                    "on-error": "#690005",
+                    "secondary": "#ebb2ff",
+                    "surface": "#051424",
+                    "primary-container": "#0a0e1a",
+                    "inverse-primary": "#5a5e6d",
+                    "secondary-container": "#b600f8",
+                    "surface-tint": "#c3c6d7",
+                    "on-tertiary-fixed": "#002021",
+                    "on-surface-variant": "#c7c6cc",
+                    "inverse-on-surface": "#233143"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "16px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "xl": "80px",
+                    "base": "4px",
+                    "xs": "8px",
+                    "lg": "48px",
+                    "max_width": "1200px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Geist"],
+                    "headline-md": ["Geist"],
+                    "code-label": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Geist"],
+                    "mobile-h1": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "code-label": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "mobile-h1": ["36px", {"lineHeight": "1.1", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #051424;
+            color: #d4e4fa;
+            scroll-behavior: smooth;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: #ebb2ff;
+            box-shadow: 0 0 20px rgba(235, 178, 255, 0.15);
+        }
+        .neon-pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(235, 178, 255, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(235, 178, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(235, 178, 255, 0); }
+        }
+        .timeline-line {
+            background: linear-gradient(to bottom, #00dce5, transparent);
+        }
+        .skill-chip {
+            background: rgba(0, 245, 255, 0.05);
+            border: 1px solid rgba(0, 220, 229, 0.2);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-white/10 shadow-xl shadow-secondary/5">
+<div class="max-w-max_width mx-auto px-gutter py-xs flex justify-between items-center">
+<div class="font-headline-md text-headline-md font-bold tracking-tighter text-on-surface">
+                Adwaitha J Chandran
+            </div>
+<div class="hidden md:flex gap-md items-center">
+<a class="font-code-label text-code-label text-on-surface-variant hover:text-on-surface transition-all duration-300" href="#experience">Experience</a>
+<a class="font-code-label text-code-label text-on-surface-variant hover:text-on-surface transition-all duration-300" href="#projects">Projects</a>
+<a class="font-code-label text-code-label text-on-surface-variant hover:text-on-surface transition-all duration-300" href="#skills">Skills</a>
+<a class="font-code-label text-code-label text-on-surface-variant hover:text-on-surface transition-all duration-300" href="#education">Education</a>
+<div class="flex gap-sm ml-md">
+<button class="bg-secondary text-on-secondary px-sm py-xs rounded font-code-label text-code-label hover:bg-white/5 transition-all duration-300 scale-95 active:scale-90">View Resume</button>
+<button class="border border-secondary text-secondary px-sm py-xs rounded font-code-label text-code-label hover:bg-secondary/10 transition-all duration-300 scale-95 active:scale-90">Contact Me</button>
+</div>
+</div>
+<!-- Mobile Menu Toggle (Simplified) -->
+<button class="md:hidden text-on-surface material-symbols-outlined">menu</button>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-lg overflow-hidden">
+<!-- Atmospheric Background Animation -->
+<div class="absolute inset-0 z-0">
+
+</div>
+<div class="relative z-10 max-w-max_width mx-auto px-gutter w-full">
+<div class="max-w-3xl">
+<span class="font-code-label text-code-label text-tertiary mb-sm block tracking-widest uppercase">Available for new opportunities</span>
+<h1 class="font-display-lg text-display-lg md:text-[80px] mb-sm leading-tight">
+                        Adwaitha J <br/>
+<span class="text-secondary">Chandran</span>
+</h1>
+<p class="font-headline-md text-headline-md text-on-surface-variant mb-lg max-w-xl">
+                        Front-End Developer specializing in high-performance <span class="text-tertiary">Angular</span> ecosystems and technical visionary design.
+                    </p>
+<div class="flex flex-wrap gap-md">
+<a class="bg-secondary text-on-secondary px-lg py-sm rounded-lg font-headline-md text-headline-md neon-pulse hover:opacity-90 transition-all flex items-center gap-xs" href="#projects">
+                            View My Work
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+<div class="flex gap-md items-center">
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">hub</span></a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Skills Section -->
+<section class="py-xl bg-surface-container-lowest" id="skills">
+<div class="max-w-max_width mx-auto px-gutter">
+<div class="flex flex-col items-center mb-lg text-center">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Technical Arsenal</h2>
+<div class="h-1 w-24 bg-tertiary rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Tech Frameworks -->
+<div class="glass-card p-lg rounded-xl">
+<div class="w-12 h-12 bg-tertiary/10 rounded-lg flex items-center justify-center text-tertiary mb-md">
+<span class="material-symbols-outlined">layers</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Frontend Frameworks</h3>
+<div class="flex flex-wrap gap-xs">
+<span class="skill-chip font-code-label text-code-label px-xs py-base rounded text-tertiary">Angular (v19)</span>
+<span class="skill-chip font-code-label text-code-label px-xs py-base rounded text-tertiary">TypeScript</span>
+<span class="skill-chip font-code-label text-code-label px-xs py-base rounded text-tertiary">JavaScript ES6+</span>
+<span class="skill-chip font-code-label text-code-label px-xs py-base rounded text-tertiary">TailwindCSS</span>
+<span class="skill-chip font-code-label text-code-label px-xs py-base rounded text-tertiary">SCSS/Sass</span>
+</div>
+</div>
+<!-- Angular Architecture -->
+<div class="glass-card p-lg rounded-xl">
+<div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center text-secondary mb-md">
+<span class="material-symbols-outlined">architecture</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Angular 19 Architecture</h3>
+<div class="flex flex-wrap gap-xs">
+<span class="skill-chip font-code-label text-code-label px-xs py-base rounded text-secondary border-secondary/20 bg-secondary/5">Signals</span>
+<span class="skill-chip font-code-label text-code-label px-xs py-base rounded text-secondary border-secondary/20 bg-secondary/5">Standalone Components</span>
+<span class="skill-chip font-code-label text-code-label px-xs py-base rounded text-secondary border-secondary/20 bg-secondary/5">Control Flow</span>
+<span class="skill-chip font-code-label text-code-label px-xs py-base rounded text-secondary border-secondary/20 bg-secondary/5">Resource API</span>
+<span class="skill-chip font-code-label text-code-label px-xs py-base rounded text-secondary border-secondary/20 bg-secondary/5">SSR &amp; Hydration</span>
+</div>
+</div>
+<!-- State Management -->
+<div class="glass-card p-lg rounded-xl">
+<div class="w-12 h-12 bg-on-tertiary-container/20 rounded-lg flex items-center justify-center text-tertiary mb-md">
+<span class="material-symbols-outlined">database</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">State &amp; Data Flow</h3>
+<div class="flex flex-wrap gap-xs">
+<span class="skill-chip font-code-label text-code-label px-xs py-base rounded text-tertiary">NgRx Store</span>
+<span class="skill-chip font-code-label text-code-label px-xs py-base rounded text-tertiary">RxJS Observables</span>
+<span class="skill-chip font-code-label text-code-label px-xs py-base rounded text-tertiary">Signal-based State</span>
+<span class="skill-chip font-code-label text-code-label px-xs py-base rounded text-tertiary">RESTful APIs</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience & Projects Section -->
+<section class="py-xl" id="experience">
+<div class="max-w-max_width mx-auto px-gutter">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Left Column: Professional Experience -->
+<div class="lg:col-span-4">
+<h2 class="font-headline-lg text-headline-lg mb-lg border-l-4 border-tertiary pl-sm">Experience</h2>
+<div class="relative pl-sm border-l timeline-line">
+<div class="mb-lg relative">
+<div class="absolute -left-[14px] top-0 w-2 h-2 bg-tertiary rounded-full shadow-[0_0_8px_#00dce5]"></div>
+<h4 class="font-code-label text-code-label text-tertiary mb-base">Apr 2023 — Present</h4>
+<h3 class="font-headline-md text-headline-md text-on-surface">Front-End Developer</h3>
+<p class="font-body-md text-on-surface-variant mb-sm">Innspark Solutions Pvt. Ltd.</p>
+<ul class="space-y-xs font-body-md text-on-surface-variant text-sm list-disc list-inside">
+<li>Developing enterprise-grade responsive web applications using Angular 19.</li>
+<li>Migrated legacy NgModules to Standalone Components, reducing bundle sizes by 20%.</li>
+<li>Implementing Angular Signals for reactive state tracking and minimized change detection.</li>
+<li>Collaborating with UI/UX designers to translate Figma designs into accessible, cross-browser layouts.</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Right Column: Projects Grid -->
+<div class="lg:col-span-8" id="projects">
+<h2 class="font-headline-lg text-headline-lg mb-lg text-right border-r-4 border-secondary pr-sm">Featured Projects</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Project 1 -->
+<div class="glass-card rounded-xl overflow-hidden group">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-tech digital dashboard UI featuring complex data visualizations, neon-lit charts, and a dark obsidian glassmorphism interface. The aesthetic is clean and futuristic, reflecting advanced satellite telemetry or financial analytics software. Deep purple and cyan accents highlight key data points." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD60bheZvfGbBk-i5IF3MACqU6uqpueM9VzxXuEB406Hn8nyMR6Z82xzcziDQtniEWDkKhzsKXDHXG6AZbUq6G8zRqG9SAcYzbM1kUnvGmyCQfKkx8Y5oqj6PipXeFHV-fNcWmaSXA8Uo_7mJCoYVe3Tx9paERr5WXB1GO1C7zu5PTMla6mjsL1zGDfd0ZBQcHxkMaVKnfHqMe_eE_hSINtiBCu6aQ8s4zPGrE9ZMCS4XMA_H4oXXAa"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+</div>
+<div class="p-md">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Interactive Data Visualization</h3>
+<p class="font-body-md text-on-surface-variant mb-md text-sm">Real-time state updates across multiple analytical charts using Angular 19 Signals and RxJS.</p>
+<div class="flex gap-xs">
+<span class="font-code-label text-[12px] text-tertiary">Angular 19</span>
+<span class="font-code-label text-[12px] text-tertiary">NgRx</span>
+<span class="font-code-label text-[12px] text-tertiary">Chart.js</span>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="glass-card rounded-xl overflow-hidden group">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sophisticated banking app interface displayed on a tablet. The screen shows account overviews, transaction history with smooth scrolling, and colorful expense analysis pie charts. The background is a deep navy blue with subtle glowing gradients of electric purple, creating a premium financial management feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ6ykkqfXcsiCC7YY0sK1h9O9Rh9FKi28KmUQM6hZS9te360hnDUyQLYv9thk3K7O6kaXo3SZ-Y1rWjqVP2MKjXf87k8YsPjPEAhU7l89I0Uwyg4ym1Ph1IA_nAs9tSNBalVtO7jl9OcVXGDySDHZ7h5LyhRdjdy7lf7VaIjMQNsbSELJJtkSmGyWrQZn3zStl_WOBCm9kTh_phmLbVARfkGeiyqPLjZs2W-EzjFKDHwwrBeaC_Wuj"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+</div>
+<div class="p-md">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Banking Dashboard</h3>
+<p class="font-body-md text-on-surface-variant mb-md text-sm">Comprehensive banking suite with fund transfers, expense analysis, and real-time am5 charts.</p>
+<div class="flex gap-xs">
+<span class="font-code-label text-[12px] text-secondary">Angular Material</span>
+<span class="font-code-label text-[12px] text-secondary">am5Charts</span>
+</div>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="glass-card rounded-xl overflow-hidden group md:col-span-2">
+<div class="p-lg flex flex-col md:flex-row gap-lg items-center">
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Project Management Tool (Jira Clone)</h3>
+<p class="font-body-md text-on-surface-variant mb-md">Kanban-style board with drag-and-drop task movement, sprint planning, and team collaboration features. Built with Angular CDK for robust interaction patterns.</p>
+<div class="flex gap-sm">
+<span class="font-code-label text-code-label text-secondary">Angular CDK</span>
+<span class="font-code-label text-code-label text-secondary">Signals</span>
+<span class="font-code-label text-code-label text-secondary">RxJS</span>
+</div>
+</div>
+<div class="w-full md:w-1/3">
+<img class="rounded-lg shadow-2xl" data-alt="A Kanban board interface design with neon purple cards being dragged across a dark desktop layout. The UI is clean, using a minimal grid and high contrast text. It illustrates task management and sprint velocity through sleek, professional progress bars." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALrSoqneRBoteuYB0qEgU_fF46UbXpWbPfGxOivoUFep7e9KcuxljVrWAuZRHTxDPveYiCmjm9RbpxCwO9lNeJNdJOoTdfQ0u7j3-HaN_3cfGWdpAyxzmbGs3opUIAyutbtZC0ki_oop5WlqEPHrwhm8lplSnVfIGEtBd9Mco1ZPw_2op7C5KHcwVAQA7jT8dU9JWNTDTf6tfnC_-7-tIrd2Kb0N5LqgFyUjwpO1AAYbrl9Ac77-aG"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Style Resume/Education Section -->
+<section class="py-xl bg-surface-container-low" id="education">
+<div class="max-w-max_width mx-auto px-gutter">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+<!-- Core Qualifications -->
+<div class="glass-card rounded-2xl p-lg flex flex-col justify-between border-tertiary/20">
+<div>
+<span class="font-code-label text-code-label text-tertiary mb-sm block uppercase tracking-widest">Executive Summary</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-md">Professional Summary</h2>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                                Detail-oriented and results-driven Front-End Developer with professional experience specializing in building responsive, high-performance web applications. Adept at leveraging modern Angular features—such as Standalone Components, Signals, and the Resource API—to write clean, scalable, and maintainable code.
+                            </p>
+</div>
+<div class="mt-lg pt-lg border-t border-white/10 flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<span class="font-code-label text-code-label">Full Stack Capability</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">arrow_forward</span>
+</div>
+</div>
+<!-- Education "Price Table" -->
+<div class="glass-card rounded-2xl p-lg border-secondary/40 ring-1 ring-secondary/20 shadow-2xl shadow-secondary/10">
+<div class="flex justify-between items-start mb-lg">
+<div>
+<span class="bg-secondary/20 text-secondary px-xs py-base rounded font-code-label text-[10px] uppercase mb-sm inline-block">Education</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">B.Tech Graduate</h2>
+</div>
+<div class="text-right">
+<span class="font-headline-lg text-headline-lg text-secondary">2024</span>
+<p class="font-code-label text-code-label text-on-surface-variant">Class of</p>
+</div>
+</div>
+<div class="space-y-md mb-lg">
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-secondary">school</span>
+<div>
+<p class="font-headline-md text-headline-md text-on-surface leading-tight">Electronics &amp; Communication Engineering</p>
+<p class="font-body-md text-on-surface-variant">College of Engineering, Chengannur</p>
+</div>
+</div>
+</div>
+<div class="bg-white/5 p-md rounded-xl space-y-sm">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+<span class="font-body-md text-sm">Professional Technical Background</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+<span class="font-body-md text-sm">Agile Methodology Proficiency</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+<span class="font-body-md text-sm">UI/UX Design Alignment</span>
+</div>
+</div>
+<button class="w-full mt-lg bg-secondary text-on-secondary py-md rounded-xl font-headline-md text-headline-md hover:opacity-90 transition-all flex items-center justify-center gap-xs">
+                            Contact for Interview
+                            <span class="material-symbols-outlined">mail</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-lg mt-xl border-t border-white/5 bg-gradient-to-t from-surface-container-lowest to-transparent">
+<div class="max-w-max_width mx-auto px-gutter flex flex-col items-center gap-md">
+<div class="font-headline-md text-headline-md text-secondary font-bold">
+                Adwaitha J Chandran
+            </div>
+<div class="flex gap-lg flex-wrap justify-center">
+<a class="font-code-label text-code-label text-on-surface-variant hover:text-secondary transition-colors duration-200 opacity-80 hover:opacity-100" href="#">GitHub</a>
+<a class="font-code-label text-code-label text-on-surface-variant hover:text-secondary transition-colors duration-200 opacity-80 hover:opacity-100" href="#">LinkedIn</a>
+<a class="font-code-label text-code-label text-on-surface-variant hover:text-secondary transition-colors duration-200 opacity-80 hover:opacity-100" href="#">Email</a>
+<a class="font-code-label text-code-label text-on-surface-variant hover:text-secondary transition-colors duration-200 opacity-80 hover:opacity-100" href="#">Twitter</a>
+</div>
+<p class="font-code-label text-code-label text-on-surface-variant/60 text-center">
+                © 2024 Adwaitha J Chandran. Built with Angular 19 &amp; Cosmic Precision.
+            </p>
+</div>
+</footer>
+<script>
+        // Smooth parallax effect for glass cards
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.glass-card');
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const cardX = rect.left + rect.width / 2;
+                const cardY = rect.top + rect.height / 2;
+
+                const angleX = (mouseY - cardY) / 100;
+                const angleY = (mouseX - cardX) / 100;
+
+                // Subtle tilt
+                if (Math.abs(angleX) < 5 && Math.abs(angleY) < 5) {
+                    card.style.transform = `perspective(1000px) rotateX(${-angleX}deg) rotateY(${angleY}deg)`;
+                }
+            });
+        });
+
+        document.addEventListener('mouseleave', () => {
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach(card => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+            });
+        });
+    </script>
+</body></html>
