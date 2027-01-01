@@ -17,6 +17,8 @@ export const PROFILE = {
   githubUrl: 'https://github.com/adwaithagithub',
   typingRepoUrl: 'https://github.com/adwaithagithub/typing-test',
   typingLiveUrl: 'https://fast-type-test.ai.studio/',
+  expenseRepoUrl: 'https://github.com/adwaithagithub/expence-tracker',
+  expenseLiveUrl: 'https://settle-flow-expense-tracker.ai.studio/',
   summary:
     'Front-End Developer with over 1.5 years of professional experience building responsive, high-performance web applications using Angular and TypeScript. Skilled in Standalone Components, Signals, modern Control Flow and the Resource API to write clean, scalable code. Experienced in translating Figma designs into accurate user interfaces, integrating RESTful APIs and optimizing application performance.',
 };
@@ -105,7 +107,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: 'Tools & Workflow',
     accent: 'secondary',
     icon: 'wrench',
-    items: ['Git', 'GitHub', 'npm', 'Chrome DevTools'],
+    items: ['Git', 'GitHub', 'Linux', 'npm', 'Chrome DevTools'],
   },
 ];
 
@@ -166,6 +168,8 @@ export interface WorkItem {
   image?: string;
   imageAlt?: string;
   hasLiveDemo?: boolean;
+  demoRoute?: 'typing-test' | 'expense-tracker';
+  demoLabel?: string;
   repoUrl?: string;
   liveUrl?: string;
   bullets: string[];
@@ -185,6 +189,8 @@ export const FEATURED_WORK: WorkItem[] = [
     stack: ['Angular 22', 'TypeScript', 'HTML', 'CSS'],
     accent: 'secondary',
     hasLiveDemo: true,
+    demoRoute: 'typing-test',
+    demoLabel: 'Open Typing Test',
     repoUrl: 'https://github.com/adwaithagithub/typing-test',
     liveUrl: 'https://fast-type-test.ai.studio/',
     impact: 'Live WPM, pace curve & weak-key drills',
@@ -195,6 +201,31 @@ export const FEATURED_WORK: WorkItem[] = [
       'Implemented a countdown timer with live updates as the user types.',
       'Added character-by-character highlighting to show correct and incorrect input.',
       'Designed a responsive, component-based interface with restart functionality.',
+    ],
+  },
+  {
+    id: 'settleflow-expense-tracker',
+    title: 'SettleFlow — Expense Tracker',
+    subtitle: 'Full-Stack Project · React 19 · Express',
+    category: 'project',
+    categoryLabel: 'Project',
+    summary:
+      'Group and personal expense splitting ledger with integer-paise accuracy, Min-Cash-Flow debt simplification, custom splits, dual-token session security, idempotency protection, and append-only audit logs.',
+    stack: ['React 19', 'TypeScript', 'Express', 'Tailwind CSS'],
+    accent: 'tertiary',
+    hasLiveDemo: true,
+    demoRoute: 'expense-tracker',
+    demoLabel: 'Open SettleFlow',
+    repoUrl: 'https://github.com/adwaithagithub/expence-tracker',
+    liveUrl: 'https://settle-flow-expense-tracker.ai.studio/',
+    impact: 'Integer-paise ledger & debt simplification',
+    context:
+      'A full-stack group and personal expense tracker built with React 19, TypeScript, Tailwind CSS, and an Express backend featuring dedicated views for group balances, custom splits, personal expenses, settlement drawers, and transaction activity logs.',
+    bullets: [
+      'Engineered group expense splitting with integer-paise ledger math for exact balance accuracy.',
+      'Implemented Min-Cash-Flow debt simplification to minimize transfers between group members.',
+      'Built personal expense tracking, custom splits, group/member creation, and settlement drawers.',
+      'Added dual-token session security, idempotency protection, and append-only audit logs.',
     ],
   },
 ];

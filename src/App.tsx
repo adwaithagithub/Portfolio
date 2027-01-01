@@ -32,6 +32,7 @@ import {
 import { HeroAtmosphere } from './components/HeroAtmosphere';
 import { TiltGlassCard } from './components/TiltGlassCard';
 import { TapForgeApp } from './components/TapForgeApp';
+import { SettleFlowApp } from './components/SettleFlowApp';
 import { ResumeModal } from './components/ResumeModal';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { ContactModal } from './components/ContactModal';
@@ -56,9 +57,15 @@ function renderSkillIcon(icon: SkillGroup['icon']) {
   }
 }
 
+function parseHashRoute(): 'portfolio' | 'typing-test' | 'expense-tracker' {
+  if (window.location.hash === '#/typing-test') return 'typing-test';
+  if (window.location.hash === '#/expense-tracker') return 'expense-tracker';
+  return 'portfolio';
+}
+
 export default function App() {
-  const [route, setRoute] = useState<'portfolio' | 'typing-test'>(() =>
-    window.location.hash === '#/typing-test' ? 'typing-test' : 'portfolio'
+  const [route, setRoute] = useState<'portfolio' | 'typing-test' | 'expense-tracker'>(
+    parseHashRoute
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
@@ -68,15 +75,16 @@ export default function App() {
 
   useEffect(() => {
     const syncRoute = () => {
-      setRoute(window.location.hash === '#/typing-test' ? 'typing-test' : 'portfolio');
+      setRoute(parseHashRoute());
     };
     window.addEventListener('hashchange', syncRoute);
     return () => window.removeEventListener('hashchange', syncRoute);
   }, []);
 
-  const openTypingPage = () => {
-    window.location.hash = '#/typing-test';
-    setRoute('typing-test');
+  const openDemoPage = (item: WorkItem) => {
+    const target = item.demoRoute === 'expense-tracker' ? 'expense-tracker' : 'typing-test';
+    window.location.hash = `#/${target}`;
+    setRoute(target);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
@@ -160,6 +168,64 @@ export default function App() {
           {project && (
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono text-xs text-[#c7c6cc]">
               <span>{project.stack.join(' · ')}</span>
+              <span>Built by {PROFILE.name}</span>
+            </div>
+          )}
+        </main>
+      </div>
+    );
+  }
+
+  const expenseProject = FEATURED_WORK.find((w) => w.demoRoute === 'expense-tracker');
+
+  if (route === 'expense-tracker') {
+    return (
+      <div className="min-h-screen bg-[#051424] text-[#d4e4fa]">
+        <header className="sticky top-0 z-40 border-b border-white/10 bg-[#051424]/85 backdrop-blur-md">
+          <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-6">
+            <button
+              type="button"
+              onClick={backToPortfolio}
+              className="inline-flex h-9 items-center gap-2 whitespace-nowrap shrink-0 rounded-lg px-2 font-mono text-xs text-[#d4e4fa] transition-colors hover:bg-white/5 hover:text-[#00dce5]"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              Back to Portfolio
+            </button>
+
+            <span className="truncate font-display text-sm font-semibold text-[#d4e4fa] sm:text-base">
+              SettleFlow — Expense Tracker
+            </span>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <a
+                href={PROFILE.expenseLiveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg bg-[#ebb2ff] px-3 font-mono text-xs font-semibold text-[#320047] transition-opacity hover:opacity-90"
+              >
+                <span className="hidden sm:inline">Live App</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={PROFILE.expenseRepoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-white/15 px-3 font-mono text-xs text-[#d4e4fa] transition-colors hover:border-[#00dce5]/60 hover:text-[#00dce5]"
+              >
+                <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">GitHub Repo</span>
+                <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </header>
+
+        <main className="mx-auto w-full max-w-[1160px] px-4 py-8 sm:px-6 sm:py-10">
+          <SettleFlowApp />
+
+          {expenseProject && (
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono text-xs text-[#c7c6cc]">
+              <span>{expenseProject.stack.join(' · ')}</span>
               <span>Built by {PROFILE.name}</span>
             </div>
           )}
@@ -455,117 +521,164 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Right Column: Project (TapForge live UI from GitHub) */}
+              {/* Right Column: Projects */}
               <div id="projects" className="scroll-mt-24 lg:col-span-7">
-                <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-                  <div>
-                    <h2 className="font-display text-3xl font-semibold tracking-tight text-[#d4e4fa]">
-                      Projects
-                    </h2>
-                    <div className="mt-3 h-0.5 w-16 bg-[#ebb2ff]" aria-hidden="true" />
-                  </div>
-                  {project?.repoUrl && (
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-white/15 px-3.5 font-mono text-xs text-[#d4e4fa] transition-colors hover:border-[#00dce5]/60 hover:text-[#00dce5]"
-                    >
-                      <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                      typing-test
-                      <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
-                    </a>
-                  )}
+                <div className="mb-10">
+                  <h2 className="font-display text-3xl font-semibold tracking-tight text-[#d4e4fa]">
+                    Projects
+                  </h2>
+                  <div className="mt-3 h-0.5 w-16 bg-[#ebb2ff]" aria-hidden="true" />
                 </div>
 
-                {project && (
-                  <TiltGlassCard
-                    role="button"
-                    tabIndex={0}
-                    onClick={openTypingPage}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        openTypingPage();
+                <div className="flex flex-col gap-6">
+                  {FEATURED_WORK.map((item) => {
+                    const isTertiary = item.accent === 'tertiary';
+                    const handlePrimaryAction = () => {
+                      if (item.hasLiveDemo && item.demoRoute) {
+                        openDemoPage(item);
+                      } else {
+                        setSelectedWork(item);
                       }
-                    }}
-                    className="group cursor-pointer overflow-hidden rounded-2xl"
-                  >
-                    <div className="space-y-6 p-7 sm:p-9">
-                      <div className="flex flex-wrap items-start justify-between gap-4">
-                        <div className="space-y-2">
-                          <p className="font-mono text-xs text-[#ebb2ff]">{project.subtitle}</p>
-                          <h3 className="font-display text-2xl font-semibold tracking-tight text-[#d4e4fa] transition-colors group-hover:text-[#ebb2ff] sm:text-3xl">
-                            {project.title}
-                          </h3>
-                        </div>
-                        <ArrowRight
-                          className="mt-1 h-5 w-5 shrink-0 text-[#c7c6cc] transition-transform group-hover:translate-x-1 group-hover:text-[#ebb2ff]"
-                          aria-hidden="true"
-                        />
-                      </div>
+                    };
 
-                      <p className="text-sm leading-relaxed text-[#c7c6cc] sm:text-base">
-                        {project.summary}
-                      </p>
+                    return (
+                      <TiltGlassCard
+                        key={item.id}
+                        role="button"
+                        tabIndex={0}
+                        onClick={handlePrimaryAction}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            handlePrimaryAction();
+                          }
+                        }}
+                        className="group cursor-pointer overflow-hidden rounded-2xl"
+                      >
+                        <div className="space-y-5 p-7 sm:p-8">
+                          <div className="flex flex-wrap items-start justify-between gap-4">
+                            <div className="space-y-1.5">
+                              <p
+                                className={`font-mono text-xs ${
+                                  isTertiary ? 'text-[#00dce5]' : 'text-[#ebb2ff]'
+                                }`}
+                              >
+                                {item.subtitle}
+                              </p>
+                              <h3
+                                className={`font-display text-2xl font-semibold tracking-tight text-[#d4e4fa] transition-colors ${
+                                  isTertiary
+                                    ? 'group-hover:text-[#00dce5]'
+                                    : 'group-hover:text-[#ebb2ff]'
+                                }`}
+                              >
+                                {item.title}
+                              </h3>
+                            </div>
+                            {item.repoUrl && (
+                              <a
+                                href={item.repoUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                aria-label={`View ${item.title} on GitHub`}
+                                className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-white/15 px-3 font-mono text-[11px] text-[#c7c6cc] transition-colors hover:border-[#00dce5]/60 hover:text-[#00dce5]"
+                              >
+                                <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                                Repo
+                                <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
+                              </a>
+                            )}
+                          </div>
 
-                      <ul className="space-y-2.5 text-sm leading-relaxed text-[#c7c6cc]">
-                        {project.bullets.map((bullet, idx) => (
-                          <li key={idx} className="flex gap-3">
-                            <span
-                              className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#00dce5]"
-                              aria-hidden="true"
-                            />
-                            <span>{bullet}</span>
-                          </li>
-                        ))}
-                      </ul>
+                          <p className="text-sm leading-relaxed text-[#c7c6cc]">{item.summary}</p>
 
-                      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-                        <p className="font-mono text-xs text-[#00dce5]">
-                          {project.stack.join(' · ')}
-                        </p>
+                          <ul className="space-y-2 text-sm leading-relaxed text-[#c7c6cc]">
+                            {item.bullets.map((bullet, idx) => (
+                              <li key={idx} className="flex gap-3">
+                                <span
+                                  className={`mt-2 h-1 w-1 shrink-0 rounded-full ${
+                                    isTertiary ? 'bg-[#ebb2ff]' : 'bg-[#00dce5]'
+                                  }`}
+                                  aria-hidden="true"
+                                />
+                                <span>{bullet}</span>
+                              </li>
+                            ))}
+                          </ul>
 
-                        <div className="flex flex-wrap items-center gap-3">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              openTypingPage();
-                            }}
-                            className="inline-flex h-10 items-center gap-2 whitespace-nowrap shrink-0 rounded-lg bg-[#ebb2ff] px-5 text-xs font-semibold text-[#320047] transition-opacity hover:opacity-90"
-                          >
-                            <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                            Open Typing Test
-                          </button>
-                          {project.liveUrl && (
-                            <a
-                              href={project.liveUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[#00dce5]/40 px-4 text-xs font-medium text-[#00dce5] transition-colors hover:border-[#00dce5] hover:bg-[#00dce5]/10"
+                          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+                            <p
+                              className={`font-mono text-xs ${
+                                isTertiary ? 'text-[#ebb2ff]' : 'text-[#00dce5]'
+                              }`}
                             >
-                              Live Site
-                              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                            </a>
-                          )}
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setSelectedWork(project);
-                            }}
-                            className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-white/15 px-4 text-xs font-medium text-[#d4e4fa] transition-colors hover:border-[#00dce5]/60 hover:text-[#00dce5]"
-                          >
-                            Details
-                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                          </button>
+                              {item.stack.join(' · ')}
+                            </p>
+
+                            <div className="flex flex-wrap items-center gap-2.5">
+                              {item.hasLiveDemo ? (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      openDemoPage(item);
+                                    }}
+                                    className={`inline-flex h-9 items-center gap-2 whitespace-nowrap shrink-0 rounded-lg px-4 text-xs font-semibold transition-opacity hover:opacity-90 ${
+                                      isTertiary
+                                        ? 'bg-[#00dce5] text-[#003739]'
+                                        : 'bg-[#ebb2ff] text-[#320047]'
+                                    }`}
+                                  >
+                                    <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                                    {item.demoLabel ?? 'Open Live Demo'}
+                                  </button>
+                                  {item.liveUrl && (
+                                    <a
+                                      href={item.liveUrl}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      onClick={(e) => e.stopPropagation()}
+                                      className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[#00dce5]/40 px-3.5 text-xs font-medium text-[#00dce5] transition-colors hover:border-[#00dce5] hover:bg-[#00dce5]/10"
+                                    >
+                                      Live Site
+                                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                                    </a>
+                                  )}
+                                </>
+                              ) : (
+                                item.liveUrl && (
+                                  <a
+                                    href={item.liveUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg bg-[#00dce5] px-4 text-xs font-semibold text-[#003739] transition-opacity hover:opacity-90"
+                                  >
+                                    Live Site
+                                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                                  </a>
+                                )
+                              )}
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setSelectedWork(item);
+                                }}
+                                className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-white/15 px-3.5 text-xs font-medium text-[#d4e4fa] transition-colors hover:border-[#00dce5]/60 hover:text-[#00dce5]"
+                              >
+                                Details
+                                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                              </button>
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    </div>
-                  </TiltGlassCard>
-                )}
+                      </TiltGlassCard>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
@@ -723,7 +836,7 @@ export default function App() {
         allItems={FEATURED_WORK}
         onClose={() => setSelectedWork(null)}
         onSelect={(item) => setSelectedWork(item)}
-        onLaunchDemo={openTypingPage}
+        onLaunchDemo={openDemoPage}
       />
       <ContactModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
     </div>

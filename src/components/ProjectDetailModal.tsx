@@ -7,7 +7,7 @@ interface ProjectDetailModalProps {
   allItems: WorkItem[];
   onClose: () => void;
   onSelect: (item: WorkItem) => void;
-  onLaunchDemo: () => void;
+  onLaunchDemo: (item: WorkItem) => void;
 }
 
 export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
@@ -140,12 +140,12 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                   type="button"
                   onClick={() => {
                     onClose();
-                    onLaunchDemo();
+                    onLaunchDemo(item);
                   }}
                   className="inline-flex h-11 items-center gap-2 whitespace-nowrap shrink-0 rounded-lg bg-[#ebb2ff] px-6 text-sm font-semibold text-[#320047] transition-opacity hover:opacity-90"
                 >
                   <Play className="h-4 w-4" />
-                  Open Typing Test Page
+                  {item.demoLabel ? `${item.demoLabel} Page` : 'Open Live Demo'}
                 </button>
               )}
               {item.liveUrl && (
